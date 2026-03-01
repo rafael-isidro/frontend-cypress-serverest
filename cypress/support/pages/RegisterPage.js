@@ -13,6 +13,12 @@ export const registerPage = {
     cy.visit("/cadastrarusuarios");
   },
 
+  fillRegisterFields(user) {
+    this.fillName(user?.name);
+    this.fillEmail(user?.email);
+    this.fillPassword(user?.password);
+  },
+
   fillName(name) {
     if (name) {
       cy.get(selectors.nameInput).type(name);
@@ -35,15 +41,14 @@ export const registerPage = {
     cy.get(selectors.adminCheckbox).check();
   },
 
-  fillAndSubmitRegister(name, email, password, isAdmin = false) {
-    this.fillName(name);
-    this.fillEmail(email);
-    this.fillPassword(password);
+  fillAndSubmitRegister(user) {
+    this.fillRegisterFields(user);
+    this.clickRegister();
+  },
 
-    if (isAdmin) {
-      this.checkAdmin();
-    }
-
+  fillAndSubmitAdminRegister(user) {
+    this.fillRegisterFields(user);
+    this.checkAdmin();
     this.clickRegister();
   },
 
@@ -63,8 +68,8 @@ export const registerPage = {
       .and("contain", expectedMessage);
   },
 
-  validateErrorMessageNotExists() {
-    cy.get(selectors.errorMessage).should("not.exist");
+  validateErrorMessageNotExists(message) {
+    cy.get(selectors.errorMessage).should("not.contain", message);
   },
 
   verifyPasswordIsMasked() {

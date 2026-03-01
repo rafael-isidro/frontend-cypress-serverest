@@ -1,26 +1,23 @@
 import { faker } from "@faker-js/faker";
 
+const generateTimestampEmail = () => {
+  const timestamp = Date.now();
+  return `user.${timestamp}@teste.com`;
+};
+
 export const userFactory = {
   generateValidUser() {
     return {
       name: faker.person.fullName(),
-      email: faker.internet.email().toLowerCase(),
+      email: generateTimestampEmail(),
       password: faker.internet.password({ length: 8 }),
-    };
-  },
-
-  generateUserWithCustomData(customData = {}) {
-    return {
-      name: customData.name || faker.person.fullName(),
-      email: customData.email || faker.internet.email().toLowerCase(),
-      password: customData.password || faker.internet.password({ length: 12 }),
     };
   },
 
   generateUserWithExistentName(existingName) {
     return {
       name: existingName,
-      email: faker.internet.email().toLowerCase(),
+      email: generateTimestampEmail(),
       password: faker.internet.password({ length: 8 }),
     };
   },
@@ -36,7 +33,7 @@ export const userFactory = {
   generateUserWithInvalidEmail() {
     return {
       name: faker.person.fullName(),
-      email: faker.name.firstName().toLowerCase() + "@invalidocom",
+      email: `email.${Date.now()}@invalidocom`,
       password: faker.internet.password({ length: 8 }),
     };
   },
@@ -44,15 +41,15 @@ export const userFactory = {
   generateUserWithBlankName() {
     return {
       name: "",
-      email: faker.internet.email().toLowerCase(),
+      email: generateTimestampEmail(),
       password: faker.internet.password({ length: 8 }),
     };
   },
 
   generateUserWithInvalidName() {
     return {
-      name: faker.random.alphaNumeric(10),
-      email: faker.internet.email().toLowerCase(),
+      name: faker.string.symbol(5),
+      email: generateTimestampEmail(),
       password: faker.internet.password({ length: 8 }),
     };
   },
@@ -68,7 +65,7 @@ export const userFactory = {
   generateUserWithBlankPassword() {
     return {
       name: faker.person.fullName(),
-      email: faker.internet.email().toLowerCase(),
+      email: generateTimestampEmail(),
       password: "",
     };
   },
@@ -76,7 +73,7 @@ export const userFactory = {
   generateUserWithWeakPassword() {
     return {
       name: faker.person.fullName(),
-      email: faker.internet.email().toLowerCase(),
+      email: generateTimestampEmail(),
       password: faker.internet.password({ length: 3 }),
     };
   },
