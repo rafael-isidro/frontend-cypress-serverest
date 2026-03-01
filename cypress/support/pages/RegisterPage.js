@@ -67,22 +67,6 @@ export const registerPage = {
     cy.get(selectors.errorMessage).should("not.exist");
   },
 
-  verifyFieldErrorMessage(field, expectedMessage) {
-    cy.get(`${selectors[field]}`).parent().should("contain", expectedMessage);
-  },
-
-  clearField(fieldName) {
-    cy.get(selectors[fieldName]).clear();
-  },
-
-  validateErrorMessageDisappearsAfterFill(fieldName, text, errorMessage) {
-    cy.get(selectors.registerButton).click();
-    cy.get(selectors.errorMessage).should("contain", errorMessage);
-
-    cy.get(selectors[fieldName]).type(text);
-    cy.get(selectors.errorMessage).should("not.exist");
-  },
-
   verifyPasswordIsMasked() {
     cy.get(selectors.passwordInput)
       .should("have.attr", "type")
