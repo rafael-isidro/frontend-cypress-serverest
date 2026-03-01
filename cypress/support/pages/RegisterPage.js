@@ -5,7 +5,8 @@ const selectors = {
   adminCheckbox: '[data-testid="checkbox"]',
   registerButton: '[data-testid="cadastrar"]',
   successMessage: "a.alert-link",
-  errorMessage: "#root > div > div > form > div.alert.alert-secondary.alert-dismissible > span",
+  errorMessage:
+    "#root > div > div > form > div.alert.alert-secondary.alert-dismissible > span",
 };
 
 export const registerPage = {
@@ -41,14 +42,13 @@ export const registerPage = {
     cy.get(selectors.adminCheckbox).check();
   },
 
-  fillAndSubmitRegister(user) {
+  fillAndSubmitRegister(user, { isAdmin = false } = {}) {
     this.fillRegisterFields(user);
-    this.clickRegister();
-  },
 
-  fillAndSubmitAdminRegister(user) {
-    this.fillRegisterFields(user);
-    this.checkAdmin();
+    if (isAdmin) {
+      this.checkAdmin();
+    }
+
     this.clickRegister();
   },
 
@@ -56,10 +56,10 @@ export const registerPage = {
     cy.get(selectors.registerButton).click();
   },
 
-  verifySuccessMessage() {
+  validateSuccessMessage(expectedMessage) {
     cy.get(selectors.successMessage)
       .should("be.visible")
-      .and("contain", "Cadastro realizado com sucesso");
+      .and("contain", expectedMessage);
   },
 
   validateErrorMessage(expectedMessage) {
@@ -76,9 +76,5 @@ export const registerPage = {
     cy.get(selectors.passwordInput)
       .should("have.attr", "type")
       .and("equal", "password");
-  },
-
-  verifyPasswordFieldType() {
-    cy.get(selectors.passwordInput).should("have.attr", "type", "password");
   },
 };

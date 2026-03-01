@@ -1,5 +1,3 @@
-import { validationData } from "../../data/constants/validationData";
-
 const selectors = {
   welcomeTitle: ".jumbotron h1",
   welcomeAdminMessage: ".jumbotron p.lead",
@@ -10,23 +8,23 @@ export const homePage = {
     cy.visit("/");
   },
 
-  verifyWelcomeTitle() {
+  validateWelcomeTitle(expectedHomeTitle) {
     cy.get(selectors.welcomeTitle, { timeout: 10000 }).should(
       "contain",
-      validationData.home.expectedHomeTitle,
+      expectedHomeTitle,
     );
   },
 
-  verifyAdminWelcomeTitle(userName) {
+  validateAdminWelcomeTitle(userName, expectedAdminHomeTitle) {
     cy.get(selectors.welcomeTitle, { timeout: 10000 })
-      .should("contain", validationData.home.expectedAdminHomeTitle)
+      .should("contain", expectedAdminHomeTitle)
       .should("contain", userName);
   },
 
-  verifyAdminWelcomeMessage() {
+  validateAdminWelcomeMessage(expectedAdminHomeMessage) {
     cy.get(selectors.welcomeAdminMessage, { timeout: 10000 }).should(
       "contain",
-      validationData.home.expectedAdminHomeMessage,
+      expectedAdminHomeMessage,
     );
   },
 };

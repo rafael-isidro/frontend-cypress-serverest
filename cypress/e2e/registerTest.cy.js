@@ -14,16 +14,16 @@ describe("Cadastro de Usuário", () => {
 
       registerPage.fillAndSubmitRegister(validUserData);
 
-      homePage.verifyWelcomeTitle();
+      homePage.validateWelcomeTitle(validationData.home.expectedHomeTitle);
     });
 
     it("CT02 - Deve Cadastrar Usuário Administrador com Dados Válidos", () => {
       const validUserData = userFactory.generateValidUser();
 
-      registerPage.fillAndSubmitAdminRegister(validUserData);
+      registerPage.fillAndSubmitRegister(validUserData, { isAdmin: true });
 
-      homePage.verifyAdminWelcomeTitle(validUserData.name);
-      homePage.verifyAdminWelcomeMessage();
+      homePage.validateAdminWelcomeTitle(validUserData.name, validationData.home.expectedAdminHomeTitle);
+      homePage.validateAdminWelcomeMessage(validationData.home.expectedAdminHomeMessage);
     });
   });
   describe("Validação de Regras de Negócio", () => {
@@ -31,8 +31,8 @@ describe("Cadastro de Usuário", () => {
       const firstUser = userFactory.generateValidUser();
 
       registerPage.fillAndSubmitRegister(firstUser);
-      registerPage.verifySuccessMessage();
-      homePage.verifyWelcomeTitle();
+      registerPage.validateSuccessMessage(validationData.register.userRegistered);
+      homePage.validateWelcomeTitle(validationData.home.expectedHomeTitle);
 
       registerPage.visit();
       const duplicateNameUser = userFactory.generateUserWithExistentName(firstUser.name);
@@ -45,8 +45,8 @@ describe("Cadastro de Usuário", () => {
       const firstUser = userFactory.generateValidUser();
 
       registerPage.fillAndSubmitRegister(firstUser);
-      registerPage.verifySuccessMessage();
-      homePage.verifyWelcomeTitle();
+      registerPage.validateSuccessMessage(validationData.register.userRegistered);
+      homePage.validateWelcomeTitle(validationData.home.expectedHomeTitle);
 
       registerPage.visit();
       const duplicateEmailUser = userFactory.generateUserWithExistentEmail(firstUser.email);
@@ -54,15 +54,15 @@ describe("Cadastro de Usuário", () => {
       registerPage.fillAndSubmitRegister(duplicateEmailUser);
       registerPage.validateErrorMessage(validationData.register.emailAlreadyExists);
     });
-  });
-  describe("Validação de Campos", () => {
+
     it("CT05 - Tentar cadastrar usuário com email inválido (RN02)", () => {
       const invalidEmailUser = userFactory.generateUserWithInvalidEmail();
 
       registerPage.fillAndSubmitRegister(invalidEmailUser);
       registerPage.validateErrorMessage(validationData.register.invalidEmail);
     });
-
+  });
+  describe("Validação de Campos", () => {
     it("CT06 - Tentar cadastrar usuário deixando nome em branco", () => {
       const blankNameUser = userFactory.generateUserWithBlankName();
 
@@ -114,7 +114,6 @@ describe("Cadastro de Usuário", () => {
 
       registerPage.fillPassword(validUser.password);
       registerPage.verifyPasswordIsMasked();
-      registerPage.verifyPasswordFieldType();
     });
 
     it("CT13 - Tentar cadastrar usuário com senha fraca", () => {
@@ -122,6 +121,27 @@ describe("Cadastro de Usuário", () => {
 
       registerPage.fillAndSubmitRegister(weakPasswordUser);
       registerPage.validateErrorMessage(validationData.register.weakPassword);
+    });
+
+    it("CT14 - Tentar cadastrar usuário com nome menor que 3 caracteres", () => {
+      const shortNameUser = userFactory.generateUserWithNameTooShort();
+
+      registerPage.fillAndSubmitRegister(shortNameUser);
+      registerPage.validateErrorMessage(validationData.register.nameTooShort);
+    });
+
+    it("CT15 - Tentar cadastrar usuário com nome maior que 120 caracteres", () => {
+      const longNameUser = userFactory.generateUserWithNameTooLong();
+
+      registerPage.fillAndSubmitRegister(longNameUser);
+      registerPage.validateErrorMessage(validationData.register.nameTooLong);
+    });
+
+    it("CT16 - Tentar cadastrar usuário com senha maior que 100 caracteres", () => {
+      const longPasswordUser = userFactory.generateUserWithPasswordTooLong();
+
+      registerPage.fillAndSubmitRegister(longPasswordUser);
+      registerPage.validateErrorMessage(validationData.register.passwordTooLong);
     });
   });
 });

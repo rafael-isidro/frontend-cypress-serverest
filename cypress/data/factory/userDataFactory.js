@@ -77,4 +77,28 @@ export const userFactory = {
       password: faker.internet.password({ length: 3 }),
     };
   },
+
+  generateUserWithNameTooShort() {
+    return {
+      name: faker.lorem.word({ length: { min: 1, max: 2 } }),
+      email: generateTimestampEmail(),
+      password: faker.internet.password({ length: 8 }),
+    };
+  },
+
+  generateUserWithNameTooLong() {
+    return {
+      name: faker.string.alpha({ length: 121 }),
+      email: generateTimestampEmail(),
+      password: faker.internet.password({ length: 8 }),
+    };
+  },
+
+  generateUserWithPasswordTooLong() {
+    return {
+      name: faker.person.fullName(),
+      email: generateTimestampEmail(),
+      password: faker.internet.password({ length: 101 }),
+    };
+  },
 };
