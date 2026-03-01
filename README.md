@@ -17,12 +17,11 @@ Suíte de testes automatizados para validação da funcionalidade de **Cadastro 
 - [Geração de Relatórios](#geração-de-relatórios)
 - [Boas Práticas Implementadas](#boas-práticas-implementadas)
 - [Documentação Complementar](#documentação-complementar)
-- [Licença](#licença)
 - [Autor](#autor)
 
 ---
 
-## 📖 Introdução
+## Introdução
 
 Este projeto implementa uma **suíte abrangente de testes automatizados** para validar o módulo de Cadastro de Usuários, abrangendo:
 
@@ -35,7 +34,7 @@ Este projeto implementa uma **suíte abrangente de testes automatizados** para v
 
 ---
 
-## ⚙️ Pré-requisitos
+## Pré-requisitos
 
 Antes de começar, certifique-se de ter instalado:
 
@@ -52,7 +51,7 @@ npm --version
 
 ---
 
-## 🔧 Instalação
+## Instalação
 
 ### 1. Clonar o repositório
 
@@ -76,7 +75,7 @@ npm install
 
 ---
 
-## ▶️ Como Executar
+## Como Executar
 
 ### Executar todos os testes em modo headless
 
@@ -113,7 +112,7 @@ npm run report:open   # Abre o relatório no navegador
 
 ---
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 ├── cypress/
@@ -140,7 +139,7 @@ npm run report:open   # Abre o relatório no navegador
 
 ---
 
-## 🎯 Padrões de Projeto e Decisões Técnicas
+## Padrões de Projeto e Decisões Técnicas
 
 ### 1. **Cypress como Framework de Testes**
 
@@ -219,7 +218,7 @@ cypress/support/pages/
 
 ---
 
-## 📋 Regras de Negócio
+## Regras de Negócio
 
 ### RN01 - O sistema não deve permitir o cadastro de clientes com apelido já existente na base de dados.
 
@@ -235,7 +234,7 @@ cypress/support/pages/
 
 ---
 
-## 🧪 Cenários de Teste
+## Cenários de Teste
 
 ### **Cenários Positivos (Fluxo Principal)**
 
@@ -278,7 +277,7 @@ cypress/support/pages/
 
 ---
 
-## 📊 Geração de Relatórios
+## Geração de Relatórios
 
 ### Executar e Visualizar Relatório
 
@@ -301,36 +300,36 @@ npm run report:open
 - 📝 Stack trace detalhado de erros
 ---
 
-## ✨ Boas Práticas Implementadas
+## Boas Práticas Implementadas
 
-### ✅ Independência dos Testes
+### Independência dos Testes
 - Cada teste é independente
 - Não utiliza dados de testes anteriores
 - Podem ser executados em qualquer ordem
 
-### ✅ Massa de Dados Dinâmica
+### Massa de Dados Dinâmica
 - Utiliza Faker.js para gerar dados
 - Emails com timestamp para evitar duplicidade ocasional
 - Nomes e senhas variáveis
 
-### ✅ Código Limpo e Legível
+### Código Limpo e Legível
 - Nomes descritivos
 - Métodos pequenos e focados
 - Documentação clara
 
-### ✅ Manutenibilidade
+### Manutenibilidade
 - Seletores centralizados (Page Object)
 - Constantes em um arquivo dedicado
 - Factory para geração de dados
 
-### ✅ Escalabilidade
+### Escalabilidade
 - Estrutura permite adicionar novos testes facilmente
 - Novos métodos na Page Object reutilizáveis
 - Factory extensível para novos cenários
 
 ---
 
-## 📚 Documentação Complementar
+## Documentação Complementar
 
 Documentação adicional reunindo bugs encontrados durante a automação:
 
@@ -338,7 +337,7 @@ Documentação adicional reunindo bugs encontrados durante a automação:
 
 ---
 
-## 👤 Autor
+## Autor
 
 **Rafael Isidro**  
 *Analista de Testes de Software*
