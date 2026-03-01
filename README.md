@@ -4,33 +4,55 @@ Suíte de testes automatizados para validação da funcionalidade de **Cadastro 
 
 ---
 
-## Introdução
+## 📋 Sumário
 
-Este projeto implementa uma **suíte abrangente de testes automatizados** para validar o módulo de Cadastro de Usuários, abrangendo:
-
-**- Testes de Fluxo Positivo** (cadastro de perfil comum e de admin)  
-**- Validação de Regras de Negócio** (apelido/email únicos)  
-**- Validação de Campos** (obrigatórios, formatos, limites de caracteres)  
-**- Relatório HTML interativo** (Mochawesome)  
+- [Introdução](#introdução)
+- [Pré-requisitos](#pré-requisitos)
+- [Instalação](#instalação)
+- [Como Executar](#como-executar)
+- [Estrutura do Projeto](#estrutura-do-projeto)
+- [Padrões de Projeto e Decisões Técnicas](#padrões-de-projeto-e-decisões-técnicas)
+- [Regras de Negócio](#regras-de-negócio)
+- [Cenários de Teste](#cenários-de-teste)
+- [Geração de Relatórios](#geração-de-relatórios)
+- [Boas Práticas Implementadas](#boas-práticas-implementadas)
+- [Documentação Complementar](#documentação-complementar)
+- [Licença](#licença)
+- [Autor](#autor)
 
 ---
 
-## Pré-requisitos
+## 📖 Introdução
 
-- **Node.js** - [https://nodejs.org/pt-br]
-- **npm** - [https://www.npmjs.com/]
-- **Git** - [https://git-scm.com/]
+Este projeto implementa uma **suíte abrangente de testes automatizados** para validar o módulo de Cadastro de Usuários, abrangendo:
+
+- ✅ **Testes de Fluxo Positivo** - Cadastro de usuário comum e administrador
+- 📋 **Validação de Regras de Negócio** - Nome e email únicos (RN01/RN02)
+- 🔍 **Validação de Campos** - Campos obrigatórios, formatos e limites de caracteres
+- 📊 **Relatório HTML Interativo** - Visualização com gráficos via Mochawesome
+
+**Total de Cenários:** 16 testes automatizados (CT01-CT16)  
+
+---
+
+## ⚙️ Pré-requisitos
+
+Antes de começar, certifique-se de ter instalado:
+
+- **Node.js** - [Download](https://nodejs.org/pt-br)
+- **Npm** - [Documentação](https://www.npmjs.com/)
+- **Git** - [Download](https://git-scm.com/)
 
 ### Verificar instalação:
 
 ```bash
-node --version   # v20.16.0
-npm --version    # 10.8.1
+node --version
+npm --version
 ```
 
 ---
 
-## Instalação
+## 🔧 Instalação
 
 ### 1. Clonar o repositório
 
@@ -45,36 +67,53 @@ cd frontend-cypress-serverest
 npm install
 ```
 
-Serão instalados:
+**Dependências instaladas:**
 - **cypress** - Framework de testes E2E
 - **@faker-js/faker** - Geração de dados dinâmicos
-- **mochawesome** - Reporter HTML para testes
+- **mochawesome** - Relatório de testes
+- **mochawesome-merge** - Agregador de relatórios
+- **mochawesome-report-generator** - Gerador de relatórios HTML
 
 ---
 
-## Como Executar
+## ▶️ Como Executar
 
-### Executar todos os testes (headless mode)
+### Executar todos os testes em modo headless
 
 ```bash
 npm test
 ```
 
-### Abrir Cypress Interactive Mode
+### Abrir Cypress em modo interativo
 
 ```bash
 npm run cy:open
 ```
 
-### Abrir Relatório de Testes - Mochawesome
+### Executar testes com interface visível (headed)
 
 ```bash
-npm run report:open
+npm run test:headed
+```
+
+### Executar testes em navegador específico
+
+```bash
+npm run test:chrome   # Chrome
+npm run test:firefox  # Firefox
+npm run test:edge     # Edge
+```
+
+### Gerar e visualizar relatório HTML
+
+```bash
+npm run test          # Executa testes e gera relatório
+npm run report:open   # Abre o relatório no navegador
 ```
 
 ---
 
-## Estrutura do Projeto
+## 📁 Estrutura do Projeto
 
 ```
 ├── cypress/
@@ -91,39 +130,40 @@ npm run report:open
 │   │   │   └── userDataFactory.js
 │   │   └── constants/
 │   │       └── validationData.js
-│   ├── reports/
-│   │   └── mochawesome/
-│   │       └── mochawesome.html
-│   └── screenshots/falhas
+│   └── reports/
+│       └── mochawesome/
+│           └── mochawesome.html
 ├── cypress.config.js
 ├── package.json
 └── .gitignore
-
 ```
 
 ---
 
-## Padrões de Projeto e Decisões Técnicas
+## 🎯 Padrões de Projeto e Decisões Técnicas
 
 ### 1. **Cypress como Framework de Testes**
 
-- Excelente suporte a testes E2E e integração
-- Configuração simplificada e rápida implementação
-- Possui ferramenta nativa de debug e análise de falhas
-- Grande comunidade e documentação
-- Sintaxe intuitiva e fácil manutenção
+**Por que Cypress?**
 
-**Alternativa considerada:** Selenium
+- Excelente suporte a testes E2E e integração  
+- Configuração simplificada e rápida implementação  
+- Ferramenta nativa de debug com DevTools integrado  
+- Visualização em tempo real da execução
+- Sintaxe intuitiva baseada em JavaScript
+
+**Alternativa considerada:** Selenium WebDriver
 
 ---
 
 ### 2. **Page Object Model (POM)**
 
-- Centralização de Seletores, Interações e Validações por páginas
-- Separação entre lógica de teste e interações na interface
-- Facilidade de Manutenção (mudança de UI = mudança em um lugar)
-- Maior legibilidade dos testes
-- Escalabilidade e Reutilização de métodos
+- **Centralização:** Seletores, interações e validações organizados por página  
+- **Separação de responsabilidades:** Lógica de teste separada da interação com UI  
+- **Manutenibilidade:** Mudança na UI = alteração em um único lugar  
+- **Legibilidade:** Testes mais limpos  
+- **Reutilização:** Métodos compartilhados entre múltiplos testes  
+- **Escalabilidade:** Fácil adição de novas páginas e funcionalidades
 
 **Implementação:**
 ```
@@ -134,11 +174,12 @@ cypress/support/pages/
 
 ---
 
-### 3. **Factory Pattern para Geração de Dados**
+### 3. **Factory Pattern para Geração de Dados (userDataFactory.js)**
 
-- Evita dados "chumbados" que causam falhas repetidas
-- Facilita criação de cenários com dados específicos
+- Evita dados "chumbados" que causam falhas repetidas (ex: email duplicado)
+- Facilita criação de cenários com variações específicas
 - Centraliza lógica de geração em um único lugar
+- Simplifica manutenção e atualização de dados de teste
 
 **Implementação:**
 ```
@@ -152,50 +193,51 @@ cypress/support/pages/
 
 ### 4. **Faker.js para Dados Dinâmicos**
 
+
 - Gera dados de diferentes tipos (nomes, emails, senhas)
-- Evita conflitos de dados duplicados
-- Cada execução usa dados únicos
+- Evita conflitos de dados duplicados entre execuções
+- Cada execução usa dados únicos e variados
+- Reduz manutenção manual de massa de dados
 
 ---
 
 ### 5. **Mochawesome para Relatórios HTML**
 
-- Gera relatórios HTML mais legíveis
-- Inclui gráficos e estatísticas de tempo de execução
-- Fácil compartilhamento com stakeholders
-
-**Acesso ao Relatório:**
-```bash
-npm run test
-npm run report:open
-```
+- Gera relatórios HTML visuais e profissionais
+- Inclui gráficos e estatísticas de execução dos testes
+- Mostra tempo de execução de cada teste
+- Captura screenshots automaticamente em falhas, se configurado
+- Fácil compartilhamento com stakeholders 
 
 ---
 
-### 6. **Constantes Centralizadas**
+### 6. **Constantes Centralizadas (validationData.js )**
 
-- Facilita manutenção de mensagens de erro
-- Evita duplicação de mensagens nos testes
-
-**Arquivo:**
-```
-cypress/data/constants/validationData.js
-```
-
-
----
-## Regras de Negócio
-
-### - RN01- Apelido único: 
-O sistema não deve permitir o cadastro de clientes com apelido já existente na base de dados.
-### - RN02- E-mail válido e único: 
-O sistema deve validar se o e-mail informado possui formato válido (ex.: usuario@email.com) e não deve permitir cadastro com email já existente na base de dados.
+- Facilita manutenção quando mensagens mudam
+- Evita duplicação de strings nos testes
+- Melhora legibilidade do código
 
 ---
 
-## Cenários de Teste
+## 📋 Regras de Negócio
 
-### **Cenários Positivos (Caminho Feliz)**
+### RN01 - O sistema não deve permitir o cadastro de clientes com apelido já existente na base de dados.
+
+**Validação:** CT03 - Tentar cadastrar usuário com nome já cadastrado
+
+---
+
+### RN02 - E-mail válido e único: O sistema deve validar se o e-mail informado possui formato válido (ex.: usuario@email.com) e não deve permitir cadastro com email já existente na base de dados.
+
+**Validações:**
+- CT04 - Tentar cadastrar usuário com email já cadastrado
+- CT05 - Tentar cadastrar usuário com email inválido
+
+---
+
+## 🧪 Cenários de Teste
+
+### **Cenários Positivos (Fluxo Principal)**
 
 | ID | Descrição |
 |---|---|
@@ -232,63 +274,74 @@ O sistema deve validar se o e-mail informado possui formato válido (ex.: usuari
 | CT15 | Tentar cadastrar com Nome com mais de 120 caracteres |
 | CT16 | Tentar cadastrar com Senha com mais de 100 caracteres |
 
+**Total de testes:** 16 cenários automatizados
+
 ---
 
-## Geração de Relatórios
+## 📊 Geração de Relatórios
 
-### Visualizar Relatório
+### Executar e Visualizar Relatório
 
 Após executar os testes, um relatório HTML é gerado automaticamente:
 
 ```bash
 npm run test
-```
-
-Para visualizar relatório, basta abrir manualmente em 'cypress/reports/mochawesome/mochawesome.html' ou executar:
-```bash
 npm run report:open
 ```
+
+**Localização:** `cypress/reports/mochawesome/mochawesome.html`
+
+### Conteúdo do Relatório
+
+- ✅ Testes que passaram
+- ❌ Testes que falharam
+- ⏱️ Tempo de execução de cada teste
+- 📊 Gráficos de pizza e estatísticas
+- 📸 Screenshots de testes (se habilitado)
+- 📝 Stack trace detalhado de erros
 ---
 
-## Boas Práticas Implementadas
+## ✨ Boas Práticas Implementadas
 
-### Independência dos Testes
+### ✅ Independência dos Testes
 - Cada teste é independente
 - Não utiliza dados de testes anteriores
 - Podem ser executados em qualquer ordem
 
-### Massa de Dados Dinâmica
+### ✅ Massa de Dados Dinâmica
 - Utiliza Faker.js para gerar dados
 - Emails com timestamp para evitar duplicidade ocasional
 - Nomes e senhas variáveis
 
-### Código Limpo e Legível
+### ✅ Código Limpo e Legível
 - Nomes descritivos
 - Métodos pequenos e focados
 - Documentação clara
 
-### Manutenibilidade
+### ✅ Manutenibilidade
 - Seletores centralizados (Page Object)
 - Constantes em um arquivo dedicado
 - Factory para geração de dados
 
-### Escalabilidade
+### ✅ Escalabilidade
 - Estrutura permite adicionar novos testes facilmente
 - Novos métodos na Page Object reutilizáveis
 - Factory extensível para novos cenários
 
 ---
 
-## Licença
+## 📚 Documentação Complementar
 
-Projeto é apenas para fins educacionais e de demonstração técnica.
+Documentação adicional reunindo bugs encontrados durante a automação:
 
----
-
-## Autor
-
-**Rafael Isidro** - Analista de Testes de Software
-
-**Data:** 01 de Março de 2026
+- **[BUGS.md](./BUGS.md)**
 
 ---
+
+## 👤 Autor
+
+**Rafael Isidro**  
+*Analista de Testes de Software*
+
+📅 **Data:** 01 de Março de 2026  
+🔗 **GitHub:** [rafael-isidro](https://github.com/rafael-isidro/)
